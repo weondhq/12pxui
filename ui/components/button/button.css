@@ -1,0 +1,143 @@
+.ui-btn {
+  --btn-radius: var(--ui-radius);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  font-family: var(--ui-font-sans);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: pointer;
+
+  border: 1px solid transparent;
+  border-radius: var(--btn-radius);
+  transition:
+    background-color var(--ui-transition),
+    border-color var(--ui-transition),
+    color var(--ui-transition),
+    transform var(--ui-transition),
+    opacity var(--ui-transition);
+}
+
+/* Radius Seçenekleri */
+.ui-btn[data-radius="6"]  { --btn-radius: var(--ui-radius-6); }
+.ui-btn[data-radius="8"]  { --btn-radius: var(--ui-radius-8); }
+.ui-btn[data-radius="12"] { --btn-radius: var(--ui-radius-12); }
+
+/* Boyutlar */
+.ui-btn[data-size="sm"] {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.ui-btn[data-size="md"] {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.ui-btn[data-size="lg"] {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.ui-btn[data-size="icon"] {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* Varyantlar */
+.ui-btn[data-variant="primary"] {
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-fg);
+  border-color: var(--ui-primary);
+}
+
+.ui-btn[data-variant="primary"]:hover:not(:disabled) {
+  background-color: var(--ui-primary-hover);
+  border-color: var(--ui-primary-hover);
+}
+
+.ui-btn[data-variant="secondary"] {
+  background-color: var(--ui-surface);
+  color: var(--ui-fg);
+  border-color: var(--ui-border);
+}
+
+.ui-btn[data-variant="secondary"]:hover:not(:disabled) {
+  background-color: var(--ui-surface-hover);
+  border-color: var(--ui-border-hover);
+}
+
+.ui-btn[data-variant="outline"] {
+  background-color: transparent;
+  color: var(--ui-fg);
+  border-color: var(--ui-border);
+}
+
+.ui-btn[data-variant="outline"]:hover:not(:disabled) {
+  background-color: var(--ui-surface);
+  border-color: var(--ui-border-hover);
+}
+
+.ui-btn[data-variant="ghost"] {
+  background-color: transparent;
+  color: var(--ui-fg-muted);
+  border-color: transparent;
+}
+
+.ui-btn[data-variant="ghost"]:hover:not(:disabled) {
+  background-color: var(--ui-surface);
+  color: var(--ui-fg);
+}
+
+.ui-btn[data-variant="danger"] {
+  background-color: var(--ui-danger);
+  color: var(--ui-danger-fg);
+  border-color: var(--ui-danger-border);
+}
+
+.ui-btn[data-variant="danger"]:hover:not(:disabled) {
+  background-color: var(--ui-danger-hover);
+}
+
+/* Etkileşim & Erişilebilirlik */
+.ui-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ui-btn:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 2px;
+}
+
+.ui-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.ui-btn-spinner {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: ui-btn-spin 600ms linear infinite;
+}
+
+@keyframes ui-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

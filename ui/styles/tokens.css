@@ -1,0 +1,40 @@
+:root {
+  /* Radius Sistemi (Varsayılan: 12px) */
+  --ui-radius-6: 6px;
+  --ui-radius-8: 8px;
+  --ui-radius-12: 12px;
+  --ui-radius: var(--ui-radius-12);
+
+  /* Renk Paleti (Dark / Minimal) */
+  --ui-bg: #0a0a0a;
+  --ui-surface: #141414;
+  --ui-surface-hover: #1c1c1c;
+  --ui-surface-active: #242424;
+
+  --ui-border: #262626;
+  --ui-border-hover: #3f3f46;
+
+  --ui-fg: #f5f5f5;
+  --ui-fg-muted: #a1a1aa;
+
+  /* Primary (Yüksek Kontrast) */
+  --ui-primary: #f5f5f5;
+  --ui-primary-hover: #e4e4e7;
+  --ui-primary-fg: #09090b;
+
+  /* Danger (Dengeli Kırmızı) */
+  --ui-danger: #991b1b;
+  --ui-danger-hover: #b91c1c;
+  --ui-danger-border: #dc2626;
+  --ui-danger-fg: #fef2f2;
+
+  /* Focus & Hareket */
+  --ui-ring: #71717a;
+  --ui-font-sans: "Geist", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ui-transition: 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Global radius geçişi için konteyner override desteği */
+[data-ui-radius="6"] { --ui-radius: var(--ui-radius-6); }
+[data-ui-radius="8"] { --ui-radius: var(--ui-radius-8); }
+[data-ui-radius="12"] { --ui-radius: var(--ui-radius-12); }

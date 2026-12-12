@@ -1,0 +1,216 @@
+/* =========================================================
+   Table — yüzey kartı, 12px radius, yumuşak hareketler
+   ========================================================= */
+
+.ui-table-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 110px),
+    #0f0f11;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 48px -38px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 180ms ease,
+    border-radius 180ms ease,
+    box-shadow 180ms ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-border-hover) transparent;
+}
+
+.ui-table-container:hover {
+  border-color: #303036;
+}
+
+.ui-table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.ui-table-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ui-table-container::-webkit-scrollbar-thumb {
+  background-color: var(--ui-border-hover);
+  border-radius: 9999px;
+}
+
+.ui-table {
+  width: 100%;
+  caption-side: bottom;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--ui-font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ui-fg);
+  text-align: left;
+}
+
+.ui-table-row {
+  transition: background-color 160ms ease;
+}
+
+.ui-table-body .ui-table-row:hover {
+  background-color: rgba(255, 255, 255, 0.028);
+}
+
+.ui-table-body .ui-table-row:hover .ui-table-cell:first-child {
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.24);
+}
+
+.ui-table-row[data-state="selected"],
+.ui-table-row[data-state="selected"]:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.ui-table-body .ui-table-row[data-state="selected"] .ui-table-cell:first-child {
+  box-shadow: inset 2px 0 0 var(--ui-fg);
+}
+
+.ui-table-head {
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ui-border);
+  background-color: rgba(255, 255, 255, 0.024);
+  vertical-align: middle;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #85858f;
+  white-space: nowrap;
+}
+
+.ui-table-cell {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  vertical-align: middle;
+  transition: box-shadow 160ms ease;
+}
+
+.ui-table-body .ui-table-row:last-child .ui-table-cell {
+  border-bottom: 0;
+}
+
+.ui-table-footer {
+  background-color: rgba(255, 255, 255, 0.024);
+}
+
+.ui-table-footer .ui-table-row {
+  border-bottom: 0;
+}
+
+.ui-table-footer .ui-table-cell {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 0;
+  font-weight: 500;
+}
+
+.ui-table-footer .ui-table-row:hover {
+  background-color: transparent;
+}
+
+.ui-table-footer .ui-table-row:hover .ui-table-cell:first-child {
+  box-shadow: none;
+}
+
+.ui-table-caption {
+  padding: 10px 16px 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  background-color: rgba(255, 255, 255, 0.01);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #74747e;
+  text-align: left;
+}
+
+.ui-table-caption.sr-only {
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  background: none;
+}
+
+/* Satır girişi — kademeli, kısa ve sakin */
+@keyframes ui-table-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ui-table-body .ui-table-row {
+  animation: ui-table-row-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.ui-table-body .ui-table-row:nth-child(1) {
+  animation-delay: 20ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(4) {
+  animation-delay: 110ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(5) {
+  animation-delay: 140ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(6) {
+  animation-delay: 170ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(7) {
+  animation-delay: 200ms;
+}
+
+.ui-table-body .ui-table-row:nth-child(8) {
+  animation-delay: 230ms;
+}
+
+/* Uzun listelerde kademeli girişi kapat */
+.ui-table-body:has(.ui-table-row:nth-child(9)) .ui-table-row {
+  animation: none;
+}
+
+/* Hizalama yardımcıları */
+.ui-table-head[data-align="right"],
+.ui-table-cell[data-align="right"] {
+  text-align: right;
+}
+
+.ui-table-head[data-align="center"],
+.ui-table-cell[data-align="center"] {
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-table-container,
+  .ui-table-row,
+  .ui-table-cell {
+    transition: none;
+  }
+
+  .ui-table-body .ui-table-row {
+    animation: none;
+  }
+}
